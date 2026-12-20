@@ -6,7 +6,7 @@
  *  Multi-Page Web Routes (served purely by C):
  *      / or /dashboard  -> System Dashboard
  *      /patients        -> Patient Management (Add / View / Delete)
- *      /paging          -> Paging Simulator (Allocate / Deallocate / Translate)
+ *      /paging          -> Paging Manager (Allocate / Deallocate / Translate)
  *      /memory          -> Physical RAM Frame Visualization
  *      /pagetable       -> Live Page Table
  *      /code            -> Live C Execution Log & main.c Source Viewer
@@ -917,7 +917,7 @@ static void render_page_start(HtmlBuf *hb, const char *page_title, const char *a
                 strcmp(active_route, "/dashboard") == 0 ? " class=\"active\"" : "");
     buf_appendf(hb, "      <a href=\"/patients\"%s>Patients</a>\n",
                 strcmp(active_route, "/patients") == 0 ? " class=\"active\"" : "");
-    buf_appendf(hb, "      <a href=\"/paging\"%s>Paging Simulator</a>\n",
+    buf_appendf(hb, "      <a href=\"/paging\"%s>Paging Manager</a>\n",
                 strcmp(active_route, "/paging") == 0 ? " class=\"active\"" : "");
     buf_appendf(hb, "      <a href=\"/memory\"%s>Memory View</a>\n",
                 strcmp(active_route, "/memory") == 0 ? " class=\"active\"" : "");
@@ -1048,7 +1048,7 @@ static void build_dashboard_page(HtmlBuf *hb) {
         "  <div class=\"quick-grid\">\n"
         "    <a class=\"quick-card\" href=\"/patients\"><strong>Patient Management (/patients)</strong>"
         "<span>Add patient vitals, view records, and delete records to release RAM frames.</span></a>\n"
-        "    <a class=\"quick-card\" href=\"/paging\"><strong>Paging Simulator (/paging)</strong>"
+        "    <a class=\"quick-card\" href=\"/paging\"><strong>Paging Manager (/paging)</strong>"
         "<span>Allocate/deallocate pages and translate Logical Addresses to Physical Addresses.</span></a>\n"
         "    <a class=\"quick-card\" href=\"/memory\"><strong>Memory Visualization (/memory)</strong>"
         "<span>Inspect all 16 colour-coded physical RAM frames (occupied vs. free).</span></a>\n"
@@ -1136,7 +1136,7 @@ static void build_patients_page(HtmlBuf *hb) {
         "<span class=\"sub-text\">Deleting a patient frees all its physical RAM frames</span></div>\n");
 
     if (total_patients == 0) {
-        buf_append_str(hb, "  <p class=\"empty-msg\">No patients registered. Add a patient above or reset sample data in the Paging Simulator.</p>\n");
+        buf_append_str(hb, "  <p class=\"empty-msg\">No patients registered. Add a patient above or reset sample data in the Paging Manager.</p>\n");
     } else {
         buf_append_str(hb,
             "  <div class=\"table-wrap\"><table>\n"
@@ -1184,11 +1184,11 @@ static void build_paging_page(HtmlBuf *hb) {
     int used_frames = count_used_frames();
     int free_frames = count_free_frames();
 
-    render_page_start(hb, "Paging Simulator", "/paging");
+    render_page_start(hb, "Paging Manager", "/paging");
 
     buf_append_str(hb,
         "<div class=\"page-hero\">\n"
-        "  <div><h1>Paging Simulator (Main OS Module)</h1>"
+        "  <div><h1>Paging Manager (Main OS Module)</h1>"
         "<p>Demonstrates fixed-size paging, non-contiguous frame allocation, deallocation, and logical-to-physical address translation.</p></div>\n"
         "  <form class=\"inline-form\" method=\"POST\" action=\"/reset\">"
         "    <button type=\"submit\" class=\"btn btn-outline\">Reset Sample Data</button>"
@@ -1396,7 +1396,7 @@ static void build_pagetable_page(HtmlBuf *hb) {
     buf_append_str(hb,
         "<div class=\"card\">\n"
         "  <div class=\"card-head\"><h2>Active Patient Page Table Entries</h2>"
-        "<a href=\"/paging\" class=\"btn btn-outline\">Simulate Address Translation &rarr;</a></div>\n"
+        "<a href=\"/paging\" class=\"btn btn-outline\">Translate Logical Address &rarr;</a></div>\n"
         "  <div class=\"table-wrap\"><table>\n"
         "    <thead><tr><th>Patient ID</th><th>Patient Name</th><th>Page Number</th><th>Frame Number</th><th>Page Status</th></tr></thead>\n"
         "    <tbody>\n");
