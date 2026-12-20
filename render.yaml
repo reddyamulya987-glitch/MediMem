@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: medimem
+    runtime: docker
+    plan: free
+    healthCheckPath: /dashboard
+    envVars:
+      - key: PORT
+        value: 8080
